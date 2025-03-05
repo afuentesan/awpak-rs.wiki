@@ -56,7 +56,7 @@ Searching for: rust, limit: Some(10)
 
 Path variables allow extracting dynamic segments from the URL path. Use `#[path_variable]` to retrieve values from the path.
 
-### Extracting a Single Path Variable
+### Extracting a Path Variable
 
 ```rust
 #[get(url = "/user/{id}")]
@@ -74,27 +74,6 @@ curl "http://127.0.0.1:3001/user/42"
 **Response:**
 ```sh
 User ID: 42
-```
-
-### Extracting Multiple Path Variables
-
-```rust
-#[get(url = "/users/{group}/{id}")]
-fn get_user_from_group(
-    #[path_variable] group: String,
-    #[path_variable] id: usize
-) -> String {
-    format!("Group: {}, User ID: {}", group, id)
-}
-```
-
-**Example Request:**
-```sh
-curl "http://127.0.0.1:3001/users/admin/99"
-```
-**Response:**
-```sh
-Group: admin, User ID: 99
 ```
 
 ### Using `FromAsyncStr` to Convert Path Variables
