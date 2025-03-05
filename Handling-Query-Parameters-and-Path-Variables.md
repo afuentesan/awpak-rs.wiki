@@ -1,5 +1,3 @@
-# Handling Query Parameters and Path Variables
-
 In `awpak-rs`, you can extract query parameters and path variables easily using macros. This allows you to handle dynamic data in your routes.
 
 ## Query Parameters
