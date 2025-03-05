@@ -1,0 +1,65 @@
+# Welcome to the awpak-rs Wiki
+
+awpak-rs is a lightweight web framework for Rust, built on top of Tokio and Hyper. It simplifies request handling, middleware processing, and response generation using declarative macros.
+
+## Installation
+
+To use `awpak-rs`, add the following dependencies to your `Cargo.toml`:
+
+```toml
+[dependencies]
+awpak-rs = "0.0.1"
+serde = { version = "1.0", features = ["derive"] }
+```
+
+## Running the Application
+
+Once the dependencies are added, you can run your application using:
+
+```sh
+cargo run
+```
+
+## Basic Example
+
+Here's a simple example of a web server using `awpak-rs`:
+
+```rust
+use awpak_rs::*;
+
+#[awpak_main(ip = "127.0.0.1", port = "3001")]
+fn main() {}
+
+#[get(url = "/hello")]
+fn hello() -> &'static str {
+    "Hello, world!"
+}
+```
+
+### Explanation
+- `#[awpak_main]` defines the main function and configures the server.
+- `#[get(url = "/hello")]` defines a GET endpoint at `/hello`.
+- The function `hello()` returns a simple `"Hello, world!"` response.
+
+### Running the Example
+After running `cargo run`, you can test the endpoint using `curl`:
+
+```sh
+curl http://127.0.0.1:3001/hello
+```
+
+This should return:
+
+```sh
+Hello, world!
+```
+
+## Next Steps
+- Learn how to handle query parameters and path variables.
+- Implement middleware for logging and authentication.
+- Work with request and response headers.
+- Handle file uploads and multipart form data.
+
+Check out the other pages in the wiki for more details!
+
+
