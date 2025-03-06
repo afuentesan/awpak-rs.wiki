@@ -22,7 +22,7 @@ Authentication middleware checks if a request contains valid authentication cred
 ```rust
 #[middleware]
 fn auth_middleware(mut io: IO) -> MiddlewareResponse {
-    match io.request.headers.get_value("Authorization") {
+    match io.request.headers.get_value("authorization") {
         Some(token) if token == "Bearer secret_token" => MiddlewareResponse::Next(io),
         _ => {
             io.response.status = 401;
