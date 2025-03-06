@@ -1,0 +1,67 @@
+Middleware in `awpak-rs` allows modifying requests and responses before or after they reach an endpoint. This is useful for logging, authentication, request validation, and more.
+
+## Creating a Basic Middleware
+
+Middleware functions receive an `IO` object and return a `MiddlewareResponse`. The `IO` object contains the request and response data, allowing modifications.
+
+### Logging Middleware Example
+```rust
+#[middleware]
+fn logging_middleware(mut io: IO) -> MiddlewareResponse {
+    println!("Received request: {} {}", io.request.method, io.request.uri.path);
+    MiddlewareResponse::Next(io)
+}
+```
+This middleware logs the incoming request method and path before passing the request to the next middleware or endpoint.
+
+## Authentication Middleware
+
+Authentication middleware checks if a request contains valid authentication credentials before allowing access to an endpoint.
+
+### Example: Token-Based Authentication
+```rust
+#[middleware]
+fn auth_middleware(mut io: IO) -> MiddlewareResponse {
+    match io.request.headers.get_value("authorization") {
+        Some(token) if token == "Bearer secret_token" => MiddlewareResponse::Next(io),
+        _ => {
+            io.response.status = 401;
+            io.response.body = Some(serde_json::json!({"error": "Unauthorized"}));
+            MiddlewareResponse::Cancel(io)
+        }
+    }
+}
+```
+This middleware:
+- Retrieves the `Authorization` header.
+- If the token is valid, it allows the request to proceed.
+- If not, it cancels the request and returns a `401 Unauthorized` response.
+
+## Applying Middleware to Specific Routes
+
+Middleware can be applied to specific routes using the `urls` parameter:
+```rust
+#[middleware(urls=["/secure/.*"])]
+fn restricted_access_middleware(mut io: IO) -> MiddlewareResponse {
+    println!("Accessing a secure route: {}", io.request.uri.path);
+    MiddlewareResponse::Next(io)
+}
+```
+This middleware will only run for URLs that start with `/secure/`.
+
+## Controlling Execution Order
+Middleware execution order can be controlled using the `order` parameter. Lower values run earlier.
+```rust
+#[middleware(order = 1)]
+fn early_middleware(mut io: IO) -> MiddlewareResponse {
+    println!("Early middleware executed");
+    MiddlewareResponse::Next(io)
+}
+```
+By default, middleware has an order of `10000`. Customizing the order allows precise control over execution.
+
+## Next Steps
+- Learn how to modify request and response headers.
+- Handle request bodies and file uploads.
+- Explore advanced middleware patterns.
+
