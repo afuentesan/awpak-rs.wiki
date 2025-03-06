@@ -116,7 +116,7 @@ User ID: 42, Name: John Doe
 ```
 
 ## Next Steps
-- Learn how to handle request and response headers.
 - Implement middleware for logging and authentication.
-- Work with request bodies and file uploads.
+- Work with request and response headers.
+- Handle request bodies and file uploads.
 
