@@ -22,7 +22,7 @@ Authentication middleware checks if a request contains valid authentication cred
 ```rust
 #[middleware]
 fn auth_middleware(mut io: IO) -> MiddlewareResponse {
-    match io.request.headers.get_value("authorization") {
+    match io.request.headers.get_value("Authorization") {
         Some(token) if token == "Bearer secret_token" => MiddlewareResponse::Next(io),
         _ => {
             io.response.status = 401;
@@ -60,8 +60,35 @@ fn early_middleware(mut io: IO) -> MiddlewareResponse {
 ```
 By default, middleware has an order of `10000`. Customizing the order allows precise control over execution.
 
+## Executing Middleware After the Endpoint
+
+By default, middleware executes **before** the endpoint. If you want a middleware to execute **after** the endpoint, use the `execute_after` parameter:
+
+```rust
+#[middleware(execute_after = true)]
+fn after_response_middleware(mut io: IO) -> MiddlewareResponse {
+    println!("Response status: {}", io.response.status);
+    MiddlewareResponse::Next(io)
+}
+```
+
+This middleware runs **after** the endpoint has processed the request, allowing modifications to the response before it's sent to the client.
+
+## Executing Middleware for Specific HTTP Methods
+
+You can limit middleware execution to specific HTTP methods using the `method` parameter. For example, to execute a middleware **only for POST requests**:
+
+```rust
+#[middleware(method = "post")]
+fn post_only_middleware(mut io: IO) -> MiddlewareResponse {
+    println!("Middleware executed only for POST requests");
+    MiddlewareResponse::Next(io)
+}
+```
+
+This middleware will **only** execute when the request method is `POST`. Other request methods will not trigger it.
+
 ## Next Steps
 - Learn how to modify request and response headers.
 - Handle request bodies and file uploads.
-- Explore advanced middleware patterns.
 
