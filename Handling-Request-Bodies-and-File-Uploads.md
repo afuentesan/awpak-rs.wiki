@@ -135,7 +135,7 @@ fn log_request_body(mut io: IO) -> MiddlewareResponse {
 - `io.request.body.files` is a `Vec<FileData>` containing all uploaded files.
 
 ## Next Steps
+- Work with request and response headers.
 - Work with cookies for session management.
-- Implement authentication and security headers.
-- Explore advanced request processing patterns.
+
 
