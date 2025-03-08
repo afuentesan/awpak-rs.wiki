@@ -104,3 +104,4 @@ This middleware adds security headers to every response.
 
 ## Next Steps
 - Work with cookies.
+- Using Configuration Files with `config_file`
