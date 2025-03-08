@@ -93,4 +93,4 @@ fn log_cookies(mut io: IO) -> MiddlewareResponse {
 ```
 
 ## Next Steps
-[Implementing Middleware for Logging and Authentication.](https://github.com/afuentesan/awpak-rs/wiki/05%E2%80%90-Implementing-Middleware-for-Logging-and-Authentication)
+- [Implementing Middleware for Logging and Authentication.](https://github.com/afuentesan/awpak-rs/wiki/05%E2%80%90-Implementing-Middleware-for-Logging-and-Authentication)
