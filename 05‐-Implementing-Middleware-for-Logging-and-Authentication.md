@@ -89,6 +89,4 @@ fn post_only_middleware(mut io: IO) -> MiddlewareResponse {
 This middleware will **only** execute when the request method is `POST`. Other request methods will not trigger it.
 
 ## Next Steps
-- Learn how to modify request and response headers.
-- Handle request bodies and file uploads.
-- Using Configuration Files with `config_file`
+- [Using Configuration Files with `config_file`.](https://github.com/afuentesan/awpak-rs/wiki/06%E2%80%90-Using-Configuration-Files-with-%60config_file%60)
