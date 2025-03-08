@@ -135,7 +135,7 @@ fn log_request_body(mut io: IO) -> MiddlewareResponse {
 - `io.request.body.files` is a `Vec<FileData>` containing all uploaded files.
 
 ## Next Steps
-- Work with request and response headers.
+- [Work with request and response headers.](https://github.com/afuentesan/awpak-rs/wiki/03%E2%80%90-Working-with-Request-and-Response-Headers)
 - Work with cookies for session management.
 
 
