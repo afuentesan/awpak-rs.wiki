@@ -104,4 +104,3 @@ This middleware adds security headers to every response.
 
 ## Next Steps
 - [Working with cookies.](https://github.com/afuentesan/awpak-rs/wiki/04%E2%80%90-Working-with-Cookies)
-- Using Configuration Files with `config_file`
