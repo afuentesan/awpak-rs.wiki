@@ -76,10 +76,6 @@ fn async_example() -> String {
 
 ## Next Steps
 - [Learn how to handle query parameters and path variables.](https://github.com/afuentesan/awpak-rs/wiki/01.%E2%80%90-Handling-Query-Parameters-and-Path-Variables)
-- Learn how to handle query parameters and path variables.
-- Implement middleware for logging and authentication.
-- Work with request and response headers.
-- Handle request bodies and file uploads.
 
 Check out the other pages in the wiki for more details!
 
