@@ -1,4 +1,4 @@
-# Welcome to the awpak-rs Wiki
+## Welcome to the awpak-rs Wiki
 
 awpak-rs is a lightweight web framework for Rust, built on top of Tokio and Hyper. It simplifies request handling, middleware processing, and response generation using declarative macros.
 
