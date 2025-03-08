@@ -103,5 +103,5 @@ fn add_security_headers(mut io: IO) -> MiddlewareResponse {
 This middleware adds security headers to every response.
 
 ## Next Steps
-- Work with cookies.
+- [Working with cookies.](https://github.com/afuentesan/awpak-rs/wiki/04%E2%80%90-Working-with-Cookies)
 - Using Configuration Files with `config_file`
