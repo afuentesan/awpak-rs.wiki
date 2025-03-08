@@ -103,4 +103,4 @@ fn add_security_headers(mut io: IO) -> MiddlewareResponse {
 This middleware adds security headers to every response.
 
 ## Next Steps
-- Work with cookies for session management.
+- Work with cookies.
